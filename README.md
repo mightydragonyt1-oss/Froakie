@@ -1,0 +1,2 @@
+# Froakie
+pokemon tamagotchi
