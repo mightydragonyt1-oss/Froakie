@@ -1,0 +1,12 @@
+{
+  "name": "Froakie — Pocket Pond",
+  "short_name": "Pocket Pond",
+  "description": "A tiny pixel pet adventure. Care for Froakie, play together, and keep him happy.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10181f",
+  "theme_color": "#10181f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
