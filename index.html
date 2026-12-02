@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10181f">
+  <meta name="description" content="A tiny pixel pet adventure. Care for Froakie, play together, and keep him happy.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Froakie — Pocket Pond</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pocket Pond home"><span class="brand-mark">PP</span><span>POCKET POND</span></a>
+      <div class="top-right"><span class="save-indicator"><i></i> SAVED</span><button class="icon-button sound-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">♫</button></div>
+    </header>
+
+    <section class="game-layout" aria-label="Froakie virtual pet">
+      <section class="panel pet-stage-panel"><div class="habitat" id="habitat">
+          <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <span class="habitat-label" id="time-label">FROAKIE · YOUR BUDDY</span>
+          <div class="sprite-wrap" id="sprite-wrap" aria-label="Froakie, looking cheerful">
+            <svg class="pet-sprite" id="pet-sprite" viewBox="0 0 128 128" role="img" aria-label="Pixel art Froakie">
+              <g id="pet-froakie" class="pet-character" shape-rendering="crispEdges">
+                <!-- Small body, long forearms and splayed frog feet -->
+                <rect x="48" y="74" width="32" height="26" fill="#2363bd"/><rect x="44" y="78" width="40" height="18" fill="#347fda"/>
+                <rect x="52" y="78" width="24" height="18" fill="#c8eff0"/><rect x="56" y="82" width="16" height="10" fill="#edf8ef"/>
+                <rect x="36" y="72" width="12" height="8" fill="#2873ce"/><rect x="80" y="72" width="12" height="8" fill="#2873ce"/>
+                <rect x="32" y="76" width="12" height="20" fill="#2873ce"/><rect x="84" y="76" width="12" height="20" fill="#2873ce"/>
+                <rect x="28" y="92" width="12" height="8" fill="#3e9dec"/><rect x="88" y="92" width="12" height="8" fill="#3e9dec"/>
+                <rect x="20" y="96" width="20" height="8" fill="#d9f4ef"/><rect x="88" y="96" width="20" height="8" fill="#d9f4ef"/>
+                <rect x="16" y="100" width="24" height="8" fill="#bde9eb"/><rect x="88" y="100" width="24" height="8" fill="#bde9eb"/>
+                <rect x="20" y="108" width="16" height="4" fill="#f3f8ed"/><rect x="92" y="108" width="16" height="4" fill="#f3f8ed"/>
+                <rect x="44" y="94" width="12" height="10" fill="#347fda"/><rect x="72" y="94" width="12" height="10" fill="#347fda"/>
+                <rect x="40" y="100" width="20" height="8" fill="#3176cc"/><rect x="68" y="100" width="20" height="8" fill="#3176cc"/>
+                <!-- Tall eye stalks with golden eyes and narrow dark pupils -->
+                <rect x="36" y="24" width="20" height="36" fill="#18469b"/><rect x="72" y="24" width="20" height="36" fill="#18469b"/>
+                <rect x="40" y="20" width="16" height="36" fill="#42a9e5"/><rect x="72" y="20" width="16" height="36" fill="#42a9e5"/>
+                <rect x="44" y="16" width="12" height="8" fill="#8adcf0"/><rect x="72" y="16" width="12" height="8" fill="#8adcf0"/>
+                <rect x="48" y="12" width="8" height="4" fill="#e8f8f1"/><rect x="76" y="12" width="8" height="4" fill="#e8f8f1"/>
+                <g class="open-eyes">
+                  <rect x="40" y="32" width="20" height="28" fill="#ffe67b"/><rect x="68" y="32" width="20" height="28" fill="#ffe67b"/>
+                  <rect x="44" y="40" width="12" height="20" fill="#102b77"/><rect x="72" y="40" width="12" height="20" fill="#102b77"/>
+                  <rect x="48" y="44" width="4" height="12" fill="#c8f3ed"/><rect x="76" y="44" width="4" height="12" fill="#c8f3ed"/>
+                </g>
+                <g class="closed-eyes" display="none">
+                  <rect x="40" y="32" width="20" height="28" fill="#42a9e5"/><rect x="68" y="32" width="20" height="28" fill="#42a9e5"/>
+                  <rect x="40" y="44" width="20" height="5" fill="#173b8f"/><rect x="68" y="44" width="20" height="5" fill="#173b8f"/>
+                  <rect x="44" y="40" width="12" height="4" fill="#8adcf0"/><rect x="72" y="40" width="12" height="4" fill="#8adcf0"/>
+                </g>
+                <!-- Broad foamy face ruff, bright cyan at the front -->
+                <rect x="40" y="52" width="48" height="8" fill="#173b8f"/><rect x="32" y="56" width="64" height="20" fill="#173b8f"/>
+                <rect x="36" y="52" width="56" height="16" fill="#66d8ef"/><rect x="28" y="60" width="72" height="12" fill="#66d8ef"/>
+                <rect x="24" y="64" width="12" height="8" fill="#a8eff2"/><rect x="92" y="60" width="12" height="8" fill="#a8eff2"/>
+                <rect x="32" y="56" width="12" height="8" fill="#d9f7f0"/><rect x="84" y="56" width="12" height="8" fill="#d9f7f0"/>
+                <rect x="40" y="68" width="48" height="8" fill="#56c8e5"/><rect x="44" y="76" width="40" height="8" fill="#d8f1ed"/>
+                <rect x="48" y="80" width="32" height="8" fill="#e9f6ee"/>
+                <rect x="52" y="68" width="24" height="4" fill="#3974b8"/><rect x="56" y="72" width="16" height="4" fill="#173b8f"/>
+                <rect x="48" y="60" width="8" height="4" fill="#b8f2ee"/><rect x="72" y="60" width="8" height="4" fill="#b8f2ee"/>
+              </g>
+              
+              
+            </svg>
+            <span class="action-effect" id="action-effect" aria-hidden="true"></span>
+            <span class="mood-bubble" id="mood-bubble" aria-hidden="true">✦</span>
+          </div>
+          <div class="food-bowl" id="food-bowl" aria-label="Empty food bowl">
+            <svg viewBox="0 0 180 86" role="img" aria-label="Empty ceramic bowl">
+              <path d="M11 29 Q13 57 31 70 Q90 86 149 70 Q167 57 169 29Z" fill="#e7eee3" stroke="#48635f" stroke-width="4"/>
+              <path d="M20 31 Q25 46 43 52 L137 52 Q155 46 160 31Z" fill="#becfc2"/>
+              <defs><clipPath id="bowl-interior"><ellipse cx="90" cy="30" rx="67" ry="16"/></clipPath></defs>
+              <ellipse cx="90" cy="30" rx="76" ry="21" fill="#f2f3e7" stroke="#405c59" stroke-width="4"/>
+              <ellipse cx="90" cy="30" rx="67" ry="16" fill="#748e7f"/>
+              <g id="bowl-food" class="bowl-food" clip-path="url(#bowl-interior)" display="none" shape-rendering="crispEdges">
+                <rect x="34" y="26" width="20" height="15" fill="#f3cc75"/><rect x="38" y="29" width="5" height="4" fill="#9b6747"/><rect x="47" y="35" width="4" height="4" fill="#9b6747"/>
+                <rect x="52" y="20" width="16" height="15" fill="#e65c62"/><rect x="55" y="17" width="7" height="4" fill="#69ae69"/>
+                <rect x="68" y="29" width="18" height="13" fill="#63c6d0"/><rect x="73" y="32" width="8" height="7" fill="#f4e29b"/>
+                <rect x="78" y="16" width="19" height="15" fill="#b786ce"/><rect x="84" y="19" width="7" height="7" fill="#f3d58a"/>
+                <rect x="99" y="26" width="17" height="15" fill="#f2a24e"/><rect x="103" y="30" width="8" height="7" fill="#e86462"/>
+                <rect x="111" y="16" width="18" height="16" fill="#75c179"/><rect x="116" y="20" width="8" height="8" fill="#edcf78"/>
+                <rect x="43" y="39" width="18" height="12" fill="#ed8caa"/><rect x="48" y="42" width="8" height="6" fill="#f4dc91"/>
+                <rect x="65" y="39" width="22" height="12" fill="#f2d47d"/><rect x="72" y="42" width="8" height="6" fill="#8b614c"/>
+                <rect x="90" y="39" width="19" height="12" fill="#61b8d1"/><rect x="96" y="41" width="8" height="7" fill="#f4e19b"/>
+                <rect x="115" y="36" width="18" height="14" fill="#e35f66"/><rect x="120" y="32" width="7" height="5" fill="#70b66c"/>
+              </g>
+              <ellipse cx="90" cy="30" rx="76" ry="21" fill="none" stroke="#f8fbef" stroke-width="3"/>
+              <path d="M27 54 Q38 67 58 70 M153 54 Q142 67 122 70" fill="none" stroke="#fffdf3" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="pond-ripple ripple-one"></div><div class="pond-ripple ripple-two"></div>
+          <div class="habitat-ground"></div>
+          <div class="pet-caption"><span class="mood-dot"></span><span id="mood-text">Feeling bright</span><span class="caption-divider">·</span><span id="pet-subtitle">Your little Froakie</span></div>
+        </div></section>
+      <section class="panel actions-panel"><div class="section-title"><div><span class="eyebrow">SPEND A MOMENT</span><h2>Care & play</h2></div><span class="tiny-heart">♥</span></div>
+          <div class="action-grid"><button class="action-button feed-button" data-action="feed"><span class="action-emoji">🍓</span><span class="action-copy"><b>Feed</b><small>A juicy berry</small></span><span class="action-arrow">↗</span></button><button class="action-button play-button" data-action="play"><span class="action-emoji">🫧</span><span class="action-copy"><b>Play</b><small>Bubble chase</small></span><span class="action-arrow">↗</span></button><button class="action-button train-button" data-action="train"><span class="action-emoji">💧</span><span class="action-copy"><b>Train</b><small>Water moves</small></span><span class="action-arrow">↗</span></button><button class="action-button sleep-button" data-action="sleep"><span class="action-emoji">🌙</span><span class="action-copy"><b id="sleep-label">Rest</b><small id="sleep-hint">Take a little nap</small></span><span class="action-arrow">↗</span></button></div>
+          <div class="action-note"><span class="note-star">✦</span><span id="action-feedback">Little moments make a happy Froakie.</span></div>
+        </section>
+      <section class="panel details-panel">
+        <div class="quote-row"><span class="quote-mark">“</span><p id="pet-message">A new friend! I wonder what’s in the pond?</p><span class="pixel-flower">✿</span></div>
+        <section class="panel needs-panel"><div class="section-title"><div><span class="eyebrow">AT A GLANCE</span><h2>How’s Froakie?</h2></div><span class="sparkle">✳</span></div>
+          <div class="need-row"><div class="need-top"><span class="need-icon berry">♥</span><span class="need-name">Hunger</span><span class="need-value" id="hunger-value">72%</span></div><div class="meter"><div id="hunger-meter" class="meter-fill hunger-fill"></div></div><span class="need-hint" id="hunger-hint">Could eat a little snack</span></div>
+          <div class="need-row"><div class="need-top"><span class="need-icon happy">☀</span><span class="need-name">Happiness</span><span class="need-value" id="happiness-value">78%</span></div><div class="meter"><div id="happiness-meter" class="meter-fill happiness-fill"></div></div><span class="need-hint" id="happiness-hint">Loving this little life</span></div>
+          <div class="need-row"><div class="need-top"><span class="need-icon energy">ϟ</span><span class="need-name">Energy</span><span class="need-value" id="energy-value">82%</span></div><div class="meter"><div id="energy-meter" class="meter-fill energy-fill"></div></div><span class="need-hint" id="energy-hint">Ready for an adventure</span></div>
+          
+        </section>
+        
+      </section>
+    </section>
+    <footer class="footer"><span><span class="footer-leaf">❋</span> A tiny pond, just for you two.</span><button id="reset-button" class="reset-button">Start a new save</button><span class="footer-version">POCKET POND · 01</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  <script src="app.js" defer></script>
+</body>
+</html>
